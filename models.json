@@ -1,0 +1,32 @@
+[
+  {
+    "name": "LGLaMa-ONNX.onnx",
+    "sha": "9C1C6EF2C6F680ED3646D75D24B3B345E9717FE97DFC0E53459F64F087A9423C",
+    "url": "https://huggingface.co/neavo/LGLaMa-ONNX/resolve/97975125bb845c568bddac5b1a6e4a390f6c0094/model.onnx"
+  },
+  {
+    "name": "LGTextMask-ONNX.onnx",
+    "sha": "F95983616E081B9450A81DE62423370EC40E6255BD481540CBD4CA2502E74CB4",
+    "url": "https://huggingface.co/neavo/LGTextMask-ONNX/resolve/c70db9e3b6cb457b87e9fbe9e25aa95903ad0f90/model.onnx"
+  },
+  {
+    "name": "manga_det.onnx",
+    "sha": "97C434AE8DEAAD83513FB132B605D5085A3AF8FFAC2CB15E2AA096815C206172",
+    "url": "https://huggingface.co/Kellenok/PP-OCRv6_manga/resolve/d65838996a00ef6b1c73ca3a700d7a8c5fbbef8a/det/manga_det.onnx"
+  },
+  {
+    "name": "manga_rec.onnx",
+    "sha": "5288BD221A9A047C6B7D1FF56BB98DE8C875FB613DF98EBE8754946448BDA540",
+    "url": "https://huggingface.co/Kellenok/PP-OCRv6_manga/resolve/d65838996a00ef6b1c73ca3a700d7a8c5fbbef8a/rec/manga_rec.onnx"
+  },
+  {
+    "name": "ppocrv6_dict.txt",
+    "sha": "4F0F8971ECB95E3A4D278985D6EAAC154413E81FDA0B4C941DB17389580E9E9B",
+    "url": "https://huggingface.co/Kellenok/PP-OCRv6_manga/resolve/d65838996a00ef6b1c73ca3a700d7a8c5fbbef8a/ppocrv6_dict.txt"
+  },
+  {
+    "name": "Qwen3.5-4B-Uncensored-HauhauCS-Aggressive-Q4_K_M.gguf",
+    "sha": "79E28ECACF84E75B6056CF4059636D435AA9EB67795780F7B7DBC7D32A962741",
+    "url": "https://huggingface.co/HauhauCS/Qwen3.5-4B-Uncensored-HauhauCS-Aggressive/resolve/c09cdbcdb1fefad6d335809d445621b5f5ba0c6e/Qwen3.5-4B-Uncensored-HauhauCS-Aggressive-Q4_K_M.gguf"
+  }
+]

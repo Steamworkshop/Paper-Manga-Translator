@@ -1,0 +1,16 @@
+node_modules/
+models/
+.venv/
+__pycache__/
+.paper-cache/
+*.gguf
+*.onnx
+*.log
+*.txt
+!requirements.txt
+*.ocr.json
+*.plan.json
+*.zh.png
+translation*.json
+.runtime/
+*.part

@@ -1,0 +1,18 @@
+{
+  "dependencies": {
+    "@napi-rs/canvas": "^1.2.1",
+    "electron": "^45.8.2",
+    "node-llama-cpp": "^3.22.4",
+    "onnxruntime-node": "^1.31.1",
+    "sharp": "^0.35.6"
+  },
+  "name": "paper-offline-cn",
+  "version": "1.0.0",
+  "main": "main.cjs",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "test": "node test-bilingual.cjs && node test-filter.cjs && node test-group.cjs && node test-retrieval.cjs"
+  }
+}

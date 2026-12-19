@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>纸上 · 离线漫画翻译</title>
+<link href="desktop.css" rel="stylesheet">
+<script defer src="desktop.js"></script>
+<link href="settings-ui.css" rel="stylesheet"><script defer src="settings-ui.js"></script>
+<link href="memory-ui.css" rel="stylesheet"><script defer src="memory-ui.js"></script>
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 18V5a1 1 0 0 1 1-1h6l3 3h6a1 1 0 0 1 1 1v2M3 19l2-9h17l-2 9Z"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="1.5"/><path d="m4 19 6-6 3 3 4-5 4 5"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+<symbol id="i-retry" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
+</svg>
+<header>
+<div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" fill="#cf432e" rx="9"/><path d="M8 7h12l-5 10H8zm15 0h5v10h-10zM8 20h20v9H8z" fill="#fffaf1"/><path d="M14 23h10m-13 3h11" stroke="#cf432e"/></svg>
+<b>纸上</b><span>离线漫画翻译</span></div>
+<div class="lang">日本語 <svg class="icon"><use href="#i-arrow"/></svg> 简体中文</div>
+<div class="tools" hidden id="tools">
+<button data-pick="files"><svg class="icon"><use href="#i-file"/></svg>导入图片</button>
+<button data-pick="folder" class="primary"><svg class="icon"><use href="#i-folder"/></svg>导入文件夹</button>
+</div>
+</header>
+<section class="translation-options" aria-label="本地翻译设置">
+<label for="model">千问版本</label>
+<select id="model" aria-describedby="optionsHint" disabled>
+<option value="qwen4">Qwen3.5 4B · 保真版</option>
+<option value="qwen4x">Qwen3.5 4B · 强势版</option>
+</select>
+<label for="filter">范围</label>
+<select id="filter" aria-describedby="optionsHint" disabled>
+<option value="body">只译正文</option>
+<option value="all">全部文字</option>
+</select>
+<small id="optionsHint" role="status"></small><button id="openMemory" disabled><svg class="icon"><use href="#i-book"/></svg>翻译记忆库</button><button id="openSettings" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg>翻译设置与试译</button>
+</section>
+<div id="notice" hidden role="status"></div>
+<main id="start">
+<section class="drop">
+<svg class="art" viewBox="0 0 400 188" aria-hidden="true">
+<defs>
+<pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".85" fill="#363733"/></pattern>
+<clipPath id="frame"><path d="M98 24h200v140H98Z"/></clipPath>
+</defs>
+<g stroke="#272822" stroke-width="2" stroke-linejoin="round">
+<g transform="rotate(-9 198 94)"><path fill="#dbd7cd" d="M85 22h205v136H85Z"/><path fill="url(#dots)" d="M91 28h190v124H91Z"/></g>
+<g transform="rotate(4 198 94)">
+<path d="M92 18h212v152H92z" fill="#262822" transform="translate(4 4)"/>
+<path d="M92 18h212v152H92z" fill="#fff"/>
+<g clip-path="url(#frame)" stroke="none">
+<circle cx="233" cy="83" r="46" fill="#d84730"/>
+<path fill="#fff" d="M156 60h70l-60 3zm58 11h64l-74 4z"/>
+<path fill="#272822" d="M96 104l48-25 35-37 10-2 11 9 17 23 28 23 57 18v63H95z"/>
+<path fill="#fffef9" d="M137 90l43-46 9-2 9 8 18 25-19-12 7 14-18-20 3 17-8-11-14 25 5-24-17 20 5-10z"/>
+<path fill="url(#dots)" d="M98 38h70l-70 50z"/>
+<path fill="#fffef9" d="M91 116l119-17 94 7v70H91z"/>
+<path fill="url(#dots)" d="M91 116l119-17 94 7v70H91z"/>
+<path fill="#272822" d="M90 119l55-20 36 15 37 7-80 1 49 4-64 5 55 7-86 1zm90 19 82-23 42-9v67H92v-15l61-6 79-16z"/>
+<g fill="#fff"><path d="M209 150h79v1h-79zm35-7h67v1h-67zm-109 15h30v1h-30z"/></g>
+<path d="M121 4 93 174h10L132 4zm148 2-33 170h9L278 6z" fill="#fff" stroke="#272822"/>
+</g><path d="M98 24h200v140H98Z" fill="none"/>
+</g>
+<path d="M65 83c-25-16-16-57 16-61s57 29 37 54l5 21-19-10q-21 8-39-4Z" fill="#fff"/>
+<path d="M314 150c38 0 50-60-3-65-34-2-50 29-30 52l-6 20 20-11q9 4 19 4Z" fill="#fff"/>
+<path d="M44 93 32 103m22-3-7 12m291-34 7-16m1 21 15-11"/>
+</g><g text-anchor="middle" font-family="SimSun, serif" font-size="29" font-weight="bold"><text x="89" y="65" fill="#272822">あ</text><text x="309" y="127" fill="#cf432e">译</text></g>
+</svg>
+<h1>把图片或文件夹拖到这里</h1>
+<p>自动识别日文、翻译并嵌字，完成后集中检查异常页。</p>
+<div class="buttons">
+<button class="primary" data-pick="folder"><svg class="icon"><use href="#i-folder"/></svg>导入文件夹</button>
+<button data-pick="files"><svg class="icon"><use href="#i-file"/></svg>选择图片</button>
+</div>
+<small>支持 JPG、PNG、WebP · 包含子文件夹 · 原图保持不变</small>
+</section>
+</main>
+<main id="desk" hidden>
+<section class="summary">
+<div class="progression"><div class="line"><b id="phase"></b><span id="progressText"></span><span id="stage"></span></div><progress max="1" value="0" id="progress"></progress></div>
+<div class="metric"><small>已用时间</small><strong id="elapsed"></strong></div>
+<div class="metric"><small>预计剩余</small><strong id="eta"></strong></div>
+<div class="tools"><button id="pause"></button><button id="stop" data-action="stop">停止</button><button data-action="open" class="dark"><svg class="icon"><use href="#i-folder"/></svg>打开成品</button></div>
+</section>
+<div id="workspace">
+<section class="queue">
+<nav><button data-filter="all">全部 <span></span></button><button data-filter="review">待检查 <span></span></button><button data-filter="failed">失败 <span></span></button></nav>
+<div id="list"></div>
+<div class="bottom"><button data-action="retryFailed" id="retryFailed">重试失败页</button><button id="clear" title="仅清空列表，保留已导出的成品" data-action="clear">清空列表</button></div>
+</section>
+<section class="preview">
+<div class="caption"><b id="page">页面对照</b><div class="tools"><button data-action="retry" id="retry"><svg class="icon"><use href="#i-retry"/></svg>重新处理</button><button id="reveal" data-action="reveal">定位成品</button></div></div>
+<div id="issues" hidden></div>
+<div class="canvas">
+<figure><figcaption>原图</figcaption><button data-view="original" title="放大原图"><img hidden alt="原图"><span>请选择页面</span></button></figure>
+<figure><figcaption>译图</figcaption><button data-view="result" title="放大译图"><img hidden alt="译图"><span>等待处理</span></button></figure>
+</div>
+</section>
+</div>
+</main>
+<footer><span class="local">本机离线</span><span id="device"></span><span id="hint">日译简中 · 原尺寸 PNG</span></footer>
+<div id="drag" hidden>松开即可加入处理队列</div>
+<div hidden id="toast" role="alert"></div>
+<dialog id="zoom"><div class="zoomBar"><button id="toggle">切换原图 / 译图</button><button id="scale">原始大小</button><button id="close">关闭　Esc</button></div><div class="large"><img alt="大图预览"></div></dialog>
+<dialog id="settingsDialog" aria-labelledby="settingTitle">
+ <div class="st-head">
+  <h2 id="settingTitle">翻译设置</h2>
+  <span id="modelBadge"></span>
+  <button type="button" class="st-x" id="cancelSettings" aria-label="取消并关闭" title="取消并关闭">×</button>
+ </div>
+ <div class="st-body">
+  <div class="st-left">
+   <div class="st-tabs" role="group" aria-label="翻译选项">
+    <button id="promptTab" aria-controls="promptPanel" aria-pressed="true">提示词</button>
+    <button id="contextTab" aria-controls="contextPanel" aria-pressed="false">上下文</button>
+    <button id="parameterTab" aria-controls="parameterPanel" aria-pressed="false">生成参数</button>
+   </div>
+   <div class="st-panel" id="promptPanel">
+    <div class="st-line"><label for="style">翻译风格</label><select id="style"><option value="slang">市井俚语</option><option value="comic">漫画口语</option><option value="tone">保真口语</option><option value="contextual">语境优先</option><option value="adaptive">按原文控强度</option><option value="fierce">强势对白</option><option value="impact">高张力</option><option value="natural">自然意译</option><option value="literal">忠实直译</option><option value="custom">自定义</option></select></div>
+    <small id="styleHelp"></small>
+    <label for="systemPrompt">系统提示词</label>
+    <textarea id="systemPrompt" maxlength="600" rows="4" placeholder="留空不添加系统提示词"></textarea>
+    <label for="userPrompt">翻译指令</label>
+    <textarea id="userPrompt" maxlength="700" rows="4" required></textarea>
+    <small>原文会自动附在指令后。市井俚语模式下，编辑提示词仍会保留俚语词库。</small>
+   </div>
+   <div class="st-panel" id="contextPanel" hidden>
+    <div class="st-line"><label for="context">参考范围</label><select id="context"><option value="single">仅当前句</option><option value="page">同页对白</option><option value="book">同页与前后页</option></select></div>
+    <small id="contextHelp"></small>
+    <label><input type="checkbox" id="bilingual"> 参考前面已翻译的日中对白</label>
+    <small>同页参考最近两句。跨页时也可引用上页末尾译文。仅当前句模式不读历史。</small>
+    <label><input type="checkbox" id="useMemory"> 使用翻译记忆库</label>
+    <small>自动配对的译例仅供参考。已核对且译法唯一的原句直接采用。</small>
+    <div class="st-pair" id="bookLimits">
+     <label>前页末尾句数<input type="number" id="before" min="0" max="8" step="1" required></label>
+     <label>后页开头句数<input type="number" id="after" min="0" max="8" step="1" required></label>
+    </div>
+    <div id="slangBox"><label for="slangTerms">俚语词库 · 仅市井俚语生效</label><textarea rows="4" id="slangTerms" maxlength="1200"></textarea><small>每行写「日文短语 → 中文说法」，按当前句匹配，可增删。「【狠话】」前缀只在识别到威胁语气时生效。</small></div>
+    <label for="notes">人物、术语与作品背景</label>
+    <textarea id="notes" rows="7" maxlength="600" placeholder="例如，每行写一个名字或术语&#10;佐々木透子 → 佐佐木透子&#10;先輩 → 学长&#10;故事发生在夏季的校园。"></textarea>
+    <small>每行用「原词 → 译法」标注术语，仅匹配当前句。其余文字作为固定背景。最多 600 字。</small>
+   </div>
+   <div class="st-panel" id="parameterPanel" hidden>
+    <div class="st-param"><label for="temperature">温度 · Temperature<small>越低越稳定，设为 0 时不随机采样。</small></label><input id="temperature" type="number" min="0" max="1.5" step="any" required></div>
+    <div class="st-param"><label for="topP">概率范围 · Top P<small>0.01–1，越低越偏向常见说法。</small></label><input id="topP" type="number" min="0.01" max="1" step="any" required></div>
+    <div class="st-param"><label for="topK">候选数 · Top K<small>1–100，限制每一步可选择的词元数。</small></label><input id="topK" type="number" min="1" max="100" step="1" required></div>
+    <div class="st-param"><label for="repeatPenalty">重复惩罚<small>1–1.5，过高可能影响重复的对白。</small></label><input id="repeatPenalty" type="number" min="1" max="1.5" step="any" required></div>
+    <div class="st-param"><label for="maxTokens">输出上限 · Tokens<small>16–768，设得太低可能截断译文。</small></label><input id="maxTokens" type="number" min="16" max="768" step="1" required></div>
+    <small>温度为 0 时，Top P 和 Top K 对选词通常没有影响。</small>
+   </div>
+  </div>
+  <section class="st-test" aria-label="即时翻译测试">
+   <div class="st-line"><h3>即时试译</h3><span class="local">本机推理</span></div>
+   <small>按左侧当前设置试译，不必先保存。首次加载可能需要几秒。</small>
+   <label for="testText">日文原文</label>
+   <textarea id="testText" rows="3" maxlength="800" placeholder="例如，もういいよ。"></textarea>
+   <details id="testContext">
+    <summary>模拟前后文</summary><small>每行一句，只作参考。</small>
+    <label for="testBefore">前文</label><textarea id="testBefore" maxlength="800" rows="2" placeholder="例：何度謝ったら許してくれるの？"></textarea>
+    <label for="testAfter">后文</label><textarea id="testAfter" maxlength="800" rows="2"></textarea>
+   </details>
+   <small id="singleTip" hidden>当前仅翻译单句。到「上下文」切换范围后可以模拟前后文。</small>
+   <details id="toneTrialBox"><summary>手填同段译例与语境示例</summary><label for="toneExamples">已确认同段译例（可选，仅这次试译）</label><textarea id="toneExamples" maxlength="620" rows="2" placeholder="每行：日文 → 简体中文，最多两条"></textarea><small>手填内容只用于这次试译。记忆库另在「上下文」中开关。</small>
+   <div class="st-pair"><button type="button" id="sampleAllow">示例 A：可以进来</button><button type="button" id="sampleApology">示例 B：不用道歉</button></div></details>
+   <label><input id="compareMemory" type="checkbox"> 同时对比不带译例的结果</label>
+   <button id="testTranslation" class="dark">试译 <kbd>Ctrl ↵</kbd></button>
+   <div class="st-line"><b>简中译文</b><small id="testTiming"></small></div>
+   <output id="testResult" aria-live="polite">译文将在这里显示</output>
+   <small id="testSource" hidden></small>
+   <div id="testBaseline" hidden><small>相同设置 · 不带双语历史或记忆库</small><output id="baselineText"></output></div>
+   <small id="testWarning" hidden></small>
+   <details id="sentPrompt" hidden><summary>查看试译提示词</summary><pre id="promptPreview"></pre></details>
+  </section>
+ </div>
+ <div class="st-foot"><button id="resetSettings">恢复默认</button><small role="status" id="saveHint">保存后，重新处理或导入页面即可应用。</small><button id="discardSettings">取消</button><button id="saveSettings" class="primary">保存设置</button></div>
+</dialog>
+<dialog id="memoryDialog" aria-labelledby="memTitle">
+ <div class="st-head"><h2 id="memTitle">翻译记忆库</h2><small>仅在本机保存 · 只引用已采用的译例</small><button id="memClose" class="st-x" aria-label="关闭记忆库">×</button></div>
+ <div class="mem-import">
+  <div class="mem-pair">
+   <button id="memPickJa"><svg class="icon"><use href="#i-folder"/></svg>日文原版<span>选择文件夹</span></button>
+   <button id="memPickZh"><svg class="icon"><use href="#i-folder"/></svg>人工汉化<span>选择文件夹</span></button>
+   <button class="primary" id="memImport" disabled>匹配并提取</button><button id="memCancel" hidden>停止提取</button>
+  </div>
+  <div class="mem-feedback"><progress id="memProgress" hidden></progress><span role="status" id="memStatus">选择同一本漫画的两份图片目录。自动比对页面和对白位置，存疑的译例留待复核。</span></div>
+ </div>
+ <div class="mem-bar">
+  <div class="st-tabs" role="group" aria-label="按状态筛选">
+   <button id="memAll" data-mem-filter="all" aria-pressed="true">全部</button>
+   <button id="memPending" data-mem-filter="pending" aria-pressed="false">待复核</button>
+   <button id="memApproved" data-mem-filter="approved" aria-pressed="false">已采用</button>
+  </div>
+  <input id="memSearch" type="search" aria-label="搜索日文或中文" placeholder="搜索日文或中文" maxlength="160">
+  <button class="dark" id="memAdd">＋ 手动添加</button>
+ </div>
+ <div class="mem-grid mem-label"><span>日文</span><span>简中译文</span><span title="匹配分表示两段文本的配对置信度，译文仍需自行判断。">来源 · 匹配分</span><span>操作</span></div>
+ <div id="memRows"></div>
+ <div class="st-foot"><small id="memCount"></small><small>自动参考仅供提示。确认后，原文与译法唯一时直接套用。</small><button id="memPrev">上一页</button><span id="memPage"></span><button id="memNext">下一页</button></div>
+</dialog>
+<dialog id="memEditDialog" aria-labelledby="memEditTitle">
+ <div class="st-head"><h2 id="memEditTitle">手动添加</h2><button class="st-x" id="memEditClose" aria-label="取消编辑">×</button></div>
+ <div class="mem-fields">
+  <small id="memOrigin"></small>
+  <label for="memJa">日文原文</label><textarea id="memJa" lang="ja" rows="3"></textarea>
+  <label for="memZh">简中译文</label><textarea id="memZh" rows="3" placeholder="按人物口吻填写自然的口语或俚语"></textarea>
+  <label><input id="memUse" type="checkbox" checked> 已核对，作为译例使用</label>
+  <small role="alert" id="memError" hidden></small>
+ </div>
+ <div class="st-foot"><button id="memDelete">删除</button><button id="memBack">取消</button><button class="primary" id="memSave">保存</button></div>
+</dialog>
+</body></html>

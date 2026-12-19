@@ -1,0 +1,44 @@
+#openMemory{margin-left:auto;flex:none}
+#openSettings{margin-left:0}
+#optionsHint{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#memoryDialog,#memEditDialog{background:var(--paper);color:var(--ink);box-shadow:0 12px 60px #17191240}
+#memoryDialog::backdrop,#memEditDialog::backdrop{background:#27272273}
+#memoryDialog{width:min(1080px,96vw);height:min(740px,94vh)}
+#memoryDialog[open]{display:flex;flex-direction:column}
+#memoryDialog small,#memEditDialog small,.mem-feedback,.mem-meta{font-size:12px;color:var(--muted)}
+.mem-import{padding:16px 22px 12px;background:#f6f5ef;border-bottom:1px solid var(--line)}
+.mem-pair{display:grid;grid-template-columns:1fr 1fr auto;gap:12px}
+.mem-pair button{min-width:0;height:40px}
+.mem-pair span{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;margin-left:auto;color:var(--muted);direction:rtl;text-align:left;unicode-bidi:plaintext}
+.mem-feedback,.mem-bar,.mem-actions{display:flex;align-items:center;gap:12px}
+.mem-feedback{margin-top:9px;min-height:20px;overflow-wrap:anywhere;max-height:55px;overflow:auto;user-select:text}
+#memProgress{accent-color:var(--green);height:10px;width:160px;flex-shrink:0}
+#memStatus.error,#memDelete,#memEditDialog #memError{color:#ab3520}
+.mem-bar{padding:12px 22px}
+.mem-bar .st-tabs{margin:0 auto 0 0;border:none;gap:16px}
+.mem-bar .st-tabs button{padding:4px 1px}
+#memSearch,#memEditDialog textarea{font:inherit;font-size:13px;border:1px solid #d9d7cd;border-radius:8px;background:white;color:var(--ink);padding:7px 11px;outline-color:var(--green)}
+#memSearch{width:26%}
+.mem-grid{display:grid;grid-template-columns:1fr 1fr minmax(112px,.6fr) 108px;gap:16px;align-items:center;padding:11px 22px;border-bottom:1px solid var(--line);font-size:13px}
+.mem-label{background:#f6f5ef;color:var(--muted);font-size:12px;padding-block:7px;border-top:1px solid var(--line);overflow:auto;scrollbar-gutter:stable;flex:none}
+#memRows{overflow:auto;scrollbar-gutter:stable;flex:1;min-height:0}
+#memRows .mem-grid:hover{background:#fcfbf7}
+.mem-copy{white-space:pre-wrap;overflow-wrap:anywhere;user-select:text}
+.mem-meta{min-width:0}
+.mem-meta span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;user-select:text}
+.mem-meta b{color:#9e6214;font-weight:500}
+.mem-meta b.ok{color:var(--green)}
+.mem-actions{gap:6px;justify-content:flex-end}
+.mem-label span:last-child{text-align:right}
+.mem-actions button{padding:0 10px;min-height:30px}
+.mem-approve{color:var(--green);border-color:#adcfbd}
+.mem-empty{padding:50px 20px;text-align:center;color:var(--muted)}
+#memCount,#memDelete{margin-right:auto}
+#memPage{font-variant-numeric:tabular-nums;font-size:12px}
+#memEditDialog{width:min(530px,85vw);height:auto;max-height:90vh}
+.mem-fields{padding:16px 22px;display:grid;gap:8px;font-size:13px}
+.mem-fields textarea{resize:vertical;width:100%;min-height:72px}
+.mem-fields input{accent-color:var(--green)}
+#memOrigin,#memError{overflow-wrap:anywhere}
+#memBack{margin-left:auto}
+@media(max-height:650px){#memoryDialog .st-head,#memoryDialog .st-foot,.mem-import,.mem-bar{padding-block:8px}}
